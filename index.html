@@ -37,6 +37,7 @@
         radial-gradient(circle at 12% 10%, rgba(163,230,53,0.08), transparent 36%),
         radial-gradient(circle at 88% 80%, rgba(56,189,248,0.07), transparent 40%);
     }
+    body.menu-open { overflow: hidden; }
     a { color: inherit; text-decoration: none; }
 
     /* Top Scroll Progress Bar */
@@ -118,9 +119,18 @@
       transition: opacity 0.45s ease, transform 0.45s ease;
     }
 
-    /* Layout & Always-Pinned Navbar */
+    /* Inline SVG Icon helper (never breaks on any phone) */
+    .ico {
+      width: 15px;
+      height: 15px;
+      flex-shrink: 0;
+      display: inline-block;
+      vertical-align: middle;
+    }
+
+    /* Layout & Always-Pinned Desktop Navbar */
     .wrap { max-width: 1200px; margin: 0 auto; padding: 92px 20px 0; }
-    nav {
+    nav.desktop-nav {
       position: fixed;
       top: 14px;
       left: 50%;
@@ -141,11 +151,108 @@
     .nav-links { display: flex; gap: 22px; flex-wrap: wrap; }
     .nav-links a { font-size: 14px; color: var(--muted); transition: color 0.2s; }
     .nav-links a:hover, .nav-links a.active { color: var(--accent); }
+
+    /* Mobile Hamburger Button + Slide-In Sidebar (Hidden on Desktop) */
+    .mobile-menu-btn {
+      display: none;
+      position: fixed;
+      top: 16px;
+      right: 16px;
+      z-index: 700;
+      width: 48px;
+      height: 48px;
+      border-radius: 14px;
+      background: var(--glass);
+      backdrop-filter: blur(14px);
+      -webkit-backdrop-filter: blur(14px);
+      border: 1px solid var(--border);
+      cursor: pointer;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      gap: 5px;
+      box-shadow: 0 10px 28px rgba(0, 0, 0, 0.45);
+    }
+    .mobile-menu-btn span {
+      display: block;
+      width: 22px;
+      height: 2px;
+      background: var(--text);
+      border-radius: 99px;
+      transition: transform 0.25s ease, opacity 0.2s ease, background 0.25s ease;
+    }
+    .mobile-menu-btn.open span:nth-child(1) { transform: translateY(7px) rotate(45deg); background: var(--accent); }
+    .mobile-menu-btn.open span:nth-child(2) { opacity: 0; }
+    .mobile-menu-btn.open span:nth-child(3) { transform: translateY(-7px) rotate(-45deg); background: var(--accent); }
+
+    .drawer-backdrop {
+      position: fixed;
+      inset: 0;
+      background: rgba(0, 0, 0, 0.62);
+      backdrop-filter: blur(4px);
+      -webkit-backdrop-filter: blur(4px);
+      z-index: 640;
+      opacity: 0;
+      visibility: hidden;
+      transition: opacity 0.28s ease, visibility 0.28s ease;
+    }
+    .drawer-backdrop.open { opacity: 1; visibility: visible; }
+
+    .mobile-drawer {
+      position: fixed;
+      top: 0;
+      right: 0;
+      height: 100vh;
+      width: min(290px, 82vw);
+      background: #0d1014;
+      border-left: 1px solid var(--border);
+      z-index: 650;
+      padding: 84px 26px 32px;
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+      transform: translateX(100%);
+      transition: transform 0.3s cubic-bezier(0.22, 1, 0.36, 1);
+      box-shadow: -16px 0 44px rgba(0, 0, 0, 0.55);
+    }
+    .mobile-drawer.open { transform: translateX(0); }
+    .mobile-drawer .drawer-logo {
+      position: absolute;
+      top: 24px;
+      left: 26px;
+      font-family: var(--display);
+      font-size: 24px;
+      font-weight: 700;
+      letter-spacing: -0.04em;
+    }
+    .mobile-drawer .drawer-logo span { color: var(--accent); }
+    .mobile-drawer a.drawer-link {
+      font-family: var(--display);
+      font-size: 22px;
+      font-weight: 600;
+      color: var(--muted);
+      padding: 12px 0;
+      border-bottom: 1px solid rgba(255, 255, 255, 0.06);
+      transition: color 0.2s, transform 0.2s;
+    }
+    .mobile-drawer a.drawer-link:hover,
+    .mobile-drawer a.drawer-link.active {
+      color: var(--accent);
+      transform: translateX(4px);
+    }
+    .mobile-drawer .drawer-cta {
+      margin-top: auto;
+      justify-content: center;
+      width: 100%;
+    }
+
+    /* Buttons */
     .btn {
-      display: inline-flex; align-items: center; gap: 8px;
+      display: inline-flex; align-items: center; justify-content: center; gap: 8px;
       padding: 11px 20px; border-radius: 999px;
       font-weight: 700; font-size: 14px;
       transition: transform 0.2s, background 0.2s, border-color 0.2s;
+      white-space: nowrap;
     }
     .btn-primary { background: var(--accent); color: #08090A; }
     .btn-primary:hover { background: #bef264; transform: translateY(-2px); }
@@ -176,8 +283,8 @@
       text-transform: uppercase; letter-spacing: 0.12em;
       color: var(--accent); margin-bottom: 10px;
     }
-    h1 { font-family: var(--display); font-size: clamp(40px, 6.5vw, 84px); line-height: 0.96; letter-spacing: -0.04em; }
-    h2 { font-family: var(--display); font-size: clamp(28px, 4.2vw, 52px); line-height: 1.05; letter-spacing: -0.03em; margin-bottom: 18px; }
+    h1 { font-family: var(--display); font-size: clamp(38px, 6.5vw, 84px); line-height: 0.96; letter-spacing: -0.04em; }
+    h2 { font-family: var(--display); font-size: clamp(26px, 4.2vw, 52px); line-height: 1.06; letter-spacing: -0.03em; margin-bottom: 18px; }
     h3 { font-family: var(--display); font-size: clamp(20px, 2.2vw, 28px); margin-bottom: 8px; }
     .muted { color: var(--muted); }
 
@@ -206,25 +313,13 @@
     .hero-photo::after {
       content: "";
       position: absolute; inset: 0;
-      background: linear-gradient(180deg, transparent 55%, rgba(8,9,10,0.72));
+      background: linear-gradient(180deg, transparent 58%, rgba(8,9,10,0.55));
       pointer-events: none;
     }
     .photo-fallback {
       text-align: center; padding: 30px;
       font-family: var(--display); font-size: 64px; color: var(--accent);
     }
-    .chip {
-      position: absolute; z-index: 2;
-      background: var(--glass);
-      backdrop-filter: blur(12px);
-      border: 1px solid var(--border);
-      padding: 9px 14px; border-radius: 12px;
-      font-size: 13px; font-weight: 600;
-      animation: floaty 4s ease-in-out infinite alternate;
-    }
-    .chip-1 { left: 16px; bottom: 20px; }
-    .chip-2 { right: 16px; top: 20px; animation-delay: 1.4s; }
-    @keyframes floaty { to { transform: translateY(-9px); } }
 
     /* Marquee */
     .marquee {
@@ -314,11 +409,21 @@
       overflow: hidden; clip: rect(0,0,0,0); white-space: nowrap;
     }
 
+    /* MOBILE ONLY: Hide top navbar, show 3-line sidebar trigger */
     @media (max-width: 820px) {
-      .hero, .story-grid, .services-grid { grid-template-columns: 1fr; }
-      .hero-photo { min-height: 360px; order: -1; }
-      .story-photo { position: static; min-height: 340px; }
-      .nav-links { gap: 12px; font-size: 13px; }
+      nav.desktop-nav { display: none; }
+      .mobile-menu-btn { display: flex; }
+      .wrap { padding: 24px 14px 0; }
+      section { margin-bottom: 48px; scroll-margin-top: 24px; }
+      .card { padding: 22px 18px; border-radius: 20px; }
+      .hero, .story-grid, .services-grid { grid-template-columns: 1fr; gap: 22px; }
+      .hero-photo { min-height: 320px; order: -1; }
+      .story-photo { position: static; min-height: 320px; }
+      .marquee { margin: 14px 0 42px; }
+      .btn { width: 100%; }
+      .hero-actions { flex-direction: column; }
+      .work-card { flex-direction: column; align-items: stretch !important; }
+      footer { flex-direction: column; text-align: center; gap: 8px; padding: 28px 0 44px; }
     }
   </style>
 </head>
@@ -336,7 +441,8 @@
     </div>
   </div>
 
-  <nav aria-label="Main navigation">
+  <!-- DESKTOP NAVBAR (Hidden on mobile) -->
+  <nav class="desktop-nav" aria-label="Main navigation">
     <a class="logo" href="#home">ejaz<span>.</span></a>
     <div class="nav-links">
       <a href="#home" class="active">Home</a>
@@ -345,8 +451,31 @@
       <a href="#work">Recent Work</a>
       <a href="#contact">Contact</a>
     </div>
-    <a class="btn btn-primary" href="https://wa.me/923205025878" target="_blank" rel="noopener">WhatsApp ↗</a>
+    <a class="btn btn-primary" href="https://wa.me/923205025878" target="_blank" rel="noopener">
+      WhatsApp
+      <svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17L17 7"/><path d="M8 7h9v9"/></svg>
+    </a>
   </nav>
+
+  <!-- MOBILE HAMBURGER BUTTON + SLIDE-IN SIDEBAR -->
+  <button class="mobile-menu-btn" id="mobileMenuBtn" aria-label="Open menu" aria-expanded="false" aria-controls="mobileDrawer">
+    <span></span>
+    <span></span>
+    <span></span>
+  </button>
+  <div class="drawer-backdrop" id="drawerBackdrop"></div>
+  <aside class="mobile-drawer" id="mobileDrawer" aria-label="Mobile navigation">
+    <div class="drawer-logo">ejaz<span>.</span></div>
+    <a class="drawer-link active" href="#home">Home</a>
+    <a class="drawer-link" href="#story">My Story</a>
+    <a class="drawer-link" href="#services">Services</a>
+    <a class="drawer-link" href="#work">Recent Work</a>
+    <a class="drawer-link" href="#contact">Contact</a>
+    <a class="btn btn-primary drawer-cta" href="https://wa.me/923205025878" target="_blank" rel="noopener">
+      WhatsApp
+      <svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17L17 7"/><path d="M8 7h9v9"/></svg>
+    </a>
+  </aside>
 
   <div class="wrap">
     <!-- HOME / HERO -->
@@ -354,19 +483,23 @@
       <div>
         <span class="tag">Frontend Developer · Pakistan</span>
         <h1 class="kinetic">Ejaz Anwar<span style="color:var(--accent)">.</span></h1>
-        <p class="muted" style="margin:18px 0 28px; max-width:520px; font-size:18px;">
+        <p class="muted" style="margin:18px 0 28px; max-width:520px; font-size:17px;">
           I build fast, mobile-friendly websites with HTML, CSS, and JavaScript so local businesses look sharp and get more calls and customers.
         </p>
-        <div style="display:flex; gap:14px; flex-wrap:wrap;">
-          <a class="btn btn-primary" href="https://wa.me/923205025878" target="_blank" rel="noopener">Start a Project ↗</a>
-          <a class="btn btn-outline" href="#work">See Recent Work ↓</a>
+        <div class="hero-actions" style="display:flex; gap:14px; flex-wrap:wrap;">
+          <a class="btn btn-primary" href="https://wa.me/923205025878" target="_blank" rel="noopener">
+            Start a Project
+            <svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17L17 7"/><path d="M8 7h9v9"/></svg>
+          </a>
+          <a class="btn btn-outline" href="#work">
+            See Recent Work
+            <svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 5v14"/><path d="m19 12-7 7-7-7"/></svg>
+          </a>
         </div>
       </div>
       <div class="hero-photo">
         <img src="assets/ejaz-portrait.webp" alt="Ejaz Anwar" onerror="this.style.display='none'; this.nextElementSibling.style.display='block';">
         <div class="photo-fallback" style="display:none;">EA</div>
-        <div class="chip chip-1">⚡ Hand-Coded HTML/CSS/JS</div>
-        <div class="chip chip-2">📱 Mobile-First</div>
       </div>
     </section>
 
@@ -422,7 +555,10 @@
         <p class="story-para" style="margin-bottom:22px;">
           And now I also use AI as help when needed—because I already know the basics.
         </p>
-        <a class="btn btn-outline" href="#services">See Services ↓</a>
+        <a class="btn btn-outline" href="#services">
+          See Services
+          <svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 5v14"/><path d="m19 12-7 7-7-7"/></svg>
+        </a>
       </div>
     </section>
 
@@ -447,13 +583,16 @@
     </section>
 
     <!-- RECENT WORK -->
-    <section id="work" class="card reveal" style="display:flex; justify-content:space-between; align-items:center; gap:24px; flex-wrap:wrap;">
+    <section id="work" class="card work-card reveal" style="display:flex; justify-content:space-between; align-items:center; gap:24px; flex-wrap:wrap;">
       <div style="max-width:580px;">
         <span class="tag">04 / Recent Work</span>
         <h3>Sahara Maid Services</h3>
         <p class="muted">A recent client project built with clean HTML, CSS, and JavaScript—click to view the live GitHub repository.</p>
       </div>
-      <a class="btn btn-primary" href="https://github.com/ejazcore/saharamaidservices" target="_blank" rel="noopener">Open GitHub Repo ↗</a>
+      <a class="btn btn-primary" href="https://github.com/ejazcore/saharamaidservices" target="_blank" rel="noopener">
+        Open GitHub Repo
+        <svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17L17 7"/><path d="M8 7h9v9"/></svg>
+      </a>
     </section>
 
     <!-- CONTACT -->
@@ -461,8 +600,11 @@
       <span class="tag">05 / Contact</span>
       <h2 class="kinetic">Let's build your website</h2>
       <p class="muted" style="margin:0 auto 28px; max-width:480px;">Send a quick message about your business and what you need. No complicated jargon.</p>
-      <div style="display:flex; justify-content:center; gap:14px; flex-wrap:wrap;">
-        <a class="btn btn-primary" href="https://wa.me/923205025878" target="_blank" rel="noopener">WhatsApp Me ↗</a>
+      <div class="hero-actions" style="display:flex; justify-content:center; gap:14px; flex-wrap:wrap;">
+        <a class="btn btn-primary" href="https://wa.me/923205025878" target="_blank" rel="noopener">
+          WhatsApp Me
+          <svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17L17 7"/><path d="M8 7h9v9"/></svg>
+        </a>
         <a class="btn btn-outline" href="tel:+923205025878">Call Now</a>
         <a class="btn btn-outline" href="mailto:ejazanwar11911@gmail.com">Email Me</a>
       </div>
@@ -498,6 +640,23 @@
       }
     });
 
+    // Mobile Sidebar Drawer
+    const menuBtn = document.getElementById('mobileMenuBtn');
+    const drawer = document.getElementById('mobileDrawer');
+    const backdrop = document.getElementById('drawerBackdrop');
+    const drawerLinks = document.querySelectorAll('.mobile-drawer a');
+
+    function setMenu(open) {
+      menuBtn.classList.toggle('open', open);
+      drawer.classList.toggle('open', open);
+      backdrop.classList.toggle('open', open);
+      document.body.classList.toggle('menu-open', open);
+      menuBtn.setAttribute('aria-expanded', open ? 'true' : 'false');
+    }
+    menuBtn.addEventListener('click', () => setMenu(!drawer.classList.contains('open')));
+    backdrop.addEventListener('click', () => setMenu(false));
+    drawerLinks.forEach(a => a.addEventListener('click', () => setMenu(false)));
+
     // Scroll Reveal
     const obs = new IntersectionObserver((entries) => {
       entries.forEach(e => {
@@ -506,8 +665,8 @@
     }, { threshold: 0.14 });
     document.querySelectorAll('.reveal').forEach(el => obs.observe(el));
 
-    // Scroll Progress + Kinetic Velocity + Active Navbar + Story Paragraph Highlight
-    const navLinks = document.querySelectorAll('.nav-links a');
+    // Scroll Progress + Kinetic Velocity + Active Nav Highlight + Story Paragraph Lit
+    const navLinks = document.querySelectorAll('.nav-links a, .drawer-link');
     const sections = document.querySelectorAll('section[id]');
     const progressBar = document.getElementById('scroll-progress');
     const storyParas = document.querySelectorAll('.story-para');
