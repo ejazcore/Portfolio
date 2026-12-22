@@ -1,0 +1,31 @@
+<!DOCTYPE html><html lang="en"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Noor Home Cleaning</title><meta name="description" content="Professional home cleaning for houses and apartments — deep cleaning, regular cleaning, and move-in cleaning with easy WhatsApp booking.">
+<link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;600;700&family=Space+Grotesk:wght@600;700&display=swap" rel="stylesheet">
+<style>:root{--bg:#08090A;--surface:#111316;--border:rgba(255,255,255,.11);--accent:#A3E635;--cyan:#38BDF8;--text:#F5F7FA;--muted:#94A3B8}
+*{box-sizing:border-box;margin:0}body{background:var(--bg);color:var(--text);font-family:'Plus Jakarta Sans',system-ui,sans-serif;line-height:1.65}
+.wrap{max-width:1080px;margin:auto;padding:28px 20px 70px}nav{display:flex;justify-content:space-between;align-items:center;padding:14px 0}
+.logo{font-family:'Space Grotesk';font-size:24px;font-weight:700}.logo span{color:var(--accent)}
+.btn{display:inline-block;background:var(--accent);color:#08090A;padding:12px 20px;border-radius:999px;font-weight:700;text-decoration:none}
+.hero{padding:56px 0 30px}.tag{color:var(--accent);text-transform:uppercase;letter-spacing:.12em;font-size:12px;font-weight:700}
+h1{font-family:'Space Grotesk';font-size:clamp(38px,7vw,72px);line-height:1;margin:14px 0}h2{font-family:'Space Grotesk';font-size:clamp(26px,4vw,42px);margin:44px 0 16px}
+.lead,.card p,li{color:var(--muted)}.lead{font-size:18px;max-width:680px}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:16px}
+.card{background:var(--surface);border:1px solid var(--border);border-radius:20px;padding:24px}h3{margin-bottom:8px}
+ul{list-style:none;padding:0}li{display:flex;justify-content:space-between;gap:16px;padding:14px 0;border-bottom:1px solid var(--border)}li b{color:var(--text);white-space:nowrap}
+form{display:grid;gap:12px;max-width:560px}input,select{width:100%;padding:14px;border-radius:12px;border:1px solid var(--border);background:var(--surface);color:var(--text);font:inherit}
+.float{position:fixed;right:16px;bottom:16px}footer{color:var(--muted);margin-top:50px;border-top:1px solid var(--border);padding-top:24px}
+a{color:inherit}</style></head><body><div class="wrap">
+<nav><a class="logo" href="index.html">ejaz<span>core</span></a><a class="btn" href="https://wa.me/923205025878">WhatsApp</a></nav>
+<section class="hero"><span class="tag">Home Cleaning Services</span><h1>Noor Home Cleaning</h1><p class="lead">Professional home cleaning for houses and apartments — deep cleaning, regular cleaning, and move-in cleaning with easy WhatsApp booking.</p>
+<p style="margin-top:24px"><a class="btn" href="#book">Book on WhatsApp</a></p></section>
+<h2>Services</h2><div class="grid"><div class='card'><h3>Deep Home Cleaning</h3><p>Complete cleaning of rooms, kitchen, washrooms, windows and floors.</p></div><div class='card'><h3>Regular Cleaning</h3><p>Weekly and monthly cleaning visits for busy families.</p></div><div class='card'><h3>Move-In / Move-Out Cleaning</h3><p>Empty house cleaning before shifting or after leaving.</p></div><div class='card'><h3>Sofa & Carpet Cleaning</h3><p>Deep shampoo cleaning for sofas, carpets and mattresses.</p></div></div>
+<h2>Starting Rates</h2><ul><li><span>Regular cleaning visit</span><b>From Rs 3,500</b></li><li><span>Deep home cleaning</span><b>From Rs 12,000</b></li><li><span>Sofa cleaning</span><b>From Rs 2,500</b></li></ul>
+<h2>Areas Served</h2><p class="lead">Islamabad and Rawalpindi — all sectors, Bahria Town and DHA.</p>
+<h2 id="book">Book a Visit</h2>
+<form onsubmit="event.preventDefault();var m='Assalam-o-Alaikum, mera naam '+name.value+' hai. Mujhe '+service.value+' chahiye. Area: '+area.value+'. Din: '+day.value;window.open('https://wa.me/923205025878?text='+encodeURIComponent(m),'_blank')">
+<input id="name" placeholder="Your name" required><input id="area" placeholder="Your area / sector" required>
+<select id="service"><option>Deep Home Cleaning</option><option>Regular Cleaning</option><option>Move-In / Move-Out Cleaning</option><option>Sofa & Carpet Cleaning</option></select>
+<input id="day" placeholder="Preferred day (e.g. tomorrow)" required>
+<button class="btn" type="submit" style="border:0;cursor:pointer">Send Booking on WhatsApp</button></form>
+<footer>Noor Home Cleaning · Bookings on WhatsApp and call</footer></div>
+<a class="btn float" href="https://wa.me/923205025878">WhatsApp</a></body></html>
